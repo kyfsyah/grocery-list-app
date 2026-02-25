@@ -1,53 +1,52 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
+import { MD3DarkTheme, MD3LightTheme } from 'react-native-paper';
 
-import { Platform } from 'react-native';
-
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
-
-export const Colors = {
-  light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
-  },
-  dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
+export const AppTheme = {
+  ...MD3DarkTheme,
+  colors: {
+    ...MD3DarkTheme.colors,
+    primary: '#A8E063',
+    primaryContainer: '#2D5016',
+    onPrimaryContainer: '#D4F5A0',
+    secondary: '#F9A826',
+    secondaryContainer: '#4A3000',
+    onSecondaryContainer: '#FFDEA0',
+    tertiary: '#64B5F6',
+    tertiaryContainer: '#0D3558',
+    background: '#0F1117',
+    surface: '#1A1D27',
+    surfaceVariant: '#242736',
+    onSurface: '#E8EAF0',
+    onSurfaceVariant: '#9BA1B5',
+    outline: '#3A3F52',
+    error: '#FF6B6B',
+    errorContainer: '#5C1A1A',
   },
 };
 
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    serif: "Georgia, 'Times New Roman', serif",
-    rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
-    mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
-  },
-});
+export const CATEGORY_COLORS: Record<string, string> = {
+  'Fruits & Veggies': '#A8E063',
+  'Dairy': '#64B5F6',
+  'Meat & Seafood': '#FF8A80',
+  'Bakery': '#FFCC80',
+  'Beverages': '#80DEEA',
+  'Snacks': '#CE93D8',
+  'Frozen': '#81D4FA',
+  'Household': '#FFD54F',
+  'Personal Care': '#F48FB1',
+  'Other': '#B0BEC5',
+};
+
+export const CATEGORY_ICONS: Record<string, string> = {
+  'Fruits & Veggies': '🥦',
+  'Dairy': '🥛',
+  'Meat & Seafood': '🥩',
+  'Bakery': '🍞',
+  'Beverages': '🧃',
+  'Snacks': '🍿',
+  'Frozen': '🧊',
+  'Household': '🧹',
+  'Personal Care': '🧴',
+  'Other': '🛒',
+};
+
+export const DEFAULT_CATEGORIES = Object.keys(CATEGORY_COLORS);

@@ -1,50 +1,53 @@
-# Welcome to your Expo app 👋
+# Grocery List App 🛒
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A modern, fast, and offline-first grocery list application built with **React Native**, **Expo**, **React Native Paper** (Material Design 3), and **SQLite**.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **Offline-First:** All data is stored locally on your device using `expo-sqlite`. No internet connection required.
+- **Categorization:** Items are automatically grouped by category (e.g., Produce, Dairy, Bakery) with beautiful colors and icons.
+- **History Tracking:** Checked-off items are moved to a history tab, making it easy to see what you've purchased.
+- **Modern UI:** Built using React Native Paper to provide a smooth, accessible, and native-feeling Material Design 3 interface.
+- **Dark/Light Mode:** Full support for system themes out of the box.
 
+## Tech Stack
+
+- [Expo](https://expo.dev/) (React Native framework)
+- [React Native Paper](https://callstack.github.io/react-native-paper/) (UI Component Library)
+- [expo-sqlite](https://docs.expo.dev/versions/latest/sdk/sqlite/) (Local Database)
+- [Expo Router](https://docs.expo.dev/router/introduction/) (File-based routing)
+
+## Core Logic & Architecture
+
+The app's logic is primarily separated into the UI layer and the Database layer:
+
+1. **Database Layer (`db/groceryService.ts`)**:
+   - Manages all interactions with the SQLite database.
+   - Provides asynchronous functions to fetch active items (`getActiveItems`), fetch historical items (`getCheckedItems`), and perform CRUD operations (Create, Read, Update, Delete) on the grocery list.
+   - Includes a category seeding mechanism to initialize default categories on the first run.
+
+2. **UI & State Layer (`app/(tabs)`)**:
+   - Uses React hooks (`useState`, `useFocusEffect`) to fetch data from the database layer whenever the screen comes into focus.
+   - Separate screens for **Active List** (`index.tsx`) and **History** (`history.tsx`).
+   - Grouping logic is handled on the client-side to organize the flat list of items into category-based sections for intuitive display (e.g., `SectionList`).
+
+3. **Routing (`app/_layout.tsx`)**:
+   - Manages the top-level app setup, including database initialization, font loading, and injecting the global Material theme via `PaperProvider`.
+   - Before the app fully unhides the splash screen, it ensures the database categories are seeded.
+
+## Getting Started
+
+1. **Install dependencies:**
    ```bash
    npm install
    ```
 
-2. Start the app
-
+2. **Start the development server:**
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+3. **Run the app:**
+   - Scan the QR code using the **Expo Go** app on your phone.
+   - Press `a` to open in Android Emulator.
+   - Press `i` to open in iOS Simulator.
