@@ -10,7 +10,7 @@ export interface GroceryItem {
   is_checked: number;
   note: string;
   created_at: string;
-  checked_at?: string;
+  checked_at: string;
 }
 
 export interface Category {

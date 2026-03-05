@@ -1,12 +1,12 @@
-import { MD3DarkTheme, MD3LightTheme } from 'react-native-paper';
+import { MD3DarkTheme } from 'react-native-paper';
 
 export const AppTheme = {
   ...MD3DarkTheme,
   colors: {
     ...MD3DarkTheme.colors,
-    primary: '#A8E063',
-    primaryContainer: '#2D5016',
-    onPrimaryContainer: '#D4F5A0',
+    primary: '#64B5F6',
+    primaryContainer: '#0D3558',
+    onPrimaryContainer: '#A0D4F5',
     secondary: '#F9A826',
     secondaryContainer: '#4A3000',
     onSecondaryContainer: '#FFDEA0',

@@ -119,6 +119,7 @@ export default function HomeScreen() {
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
+          style={{ flexGrow: 0, flexShrink: 0 }}
           contentContainerStyle={s.chipRow}
         >
           <Chip
@@ -218,7 +219,7 @@ const styles = (theme: ReturnType<typeof useTheme>) => StyleSheet.create({
   subtitle: { color: theme.colors.onSurfaceVariant, marginTop: 2 },
   headerRight: { alignItems: 'flex-end' },
   badge: { backgroundColor: theme.colors.primary, color: theme.colors.primaryContainer },
-  chipRow: { paddingHorizontal: 16, paddingVertical: 8, gap: 8 },
+  chipRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 8, gap: 8 },
   chip: { backgroundColor: theme.colors.surfaceVariant },
   chipActive: { backgroundColor: theme.colors.primaryContainer },
   chipText: { fontSize: 12 },

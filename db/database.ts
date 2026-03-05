@@ -28,9 +28,21 @@ async function initDatabase(db: SQLite.SQLiteDatabase): Promise<void> {
       unit TEXT NOT NULL DEFAULT '',
       category TEXT NOT NULL DEFAULT 'Other',
       is_checked INTEGER NOT NULL DEFAULT 0,
-      note TEXT NOT NULL DEFAULT '',
-      created_at TEXT NOT NULL DEFAULT (datetime('now')),
-      checked_at TEXT
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
   `);
+
+  // 🧬 MIGRATIONS
+  const migrations = [
+    `ALTER TABLE grocery_items ADD COLUMN note TEXT NOT NULL DEFAULT ''`,
+    `ALTER TABLE grocery_items ADD COLUMN checked_at TEXT`
+  ];
+
+  for (const migration of migrations) {
+    try {
+      await db.execAsync(migration);
+    } catch (e) {
+      console.log('Migration skipped:', migration);
+    }
+  }
 }
